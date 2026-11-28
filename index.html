@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="hi"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11182e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>GAURAV NUMBER ONE AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111a35,#080c18 70%);color:#f7f9ff;font-family:Arial,sans-serif}
+header,main{max-width:620px;margin:auto;padding:18px}header{font-weight:900;font-size:20px;letter-spacing:1px}header span{display:block;color:#48b8ff;font-size:12px;letter-spacing:2px;margin-top:4px}
+.hero{padding:24px 18px;border-radius:22px;background:radial-gradient(circle at 85% 15%,#5144a5,#28376b 38%,#172344 75%);border:1px solid #384a7a}
+h1{font-size:28px;margin:10px 0}p{color:#d2def8;line-height:1.5;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.tile{background:#151d35;border:1px solid #2b3859;border-radius:16px;padding:20px 12px;font-weight:bold}.tile i{font-size:25px;display:block;margin-bottom:10px;font-style:normal}
+.card{background:#151d35;border:1px solid #2b3859;border-radius:17px;padding:15px;margin-top:16px}
+input,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #344363;background:#0d1428;color:white;margin:8px 0}
+button{width:100%;padding:14px;border:0;border-radius:12px;color:white;font-weight:bold;background:linear-gradient(90deg,#268fda,#805ce5)}
+small{color:#aab5d0;line-height:1.5}
+</style></head><body>
+<header>GAURAV <span>NUMBER ONE AI</span></header>
+<main><section class="hero"><small>YOUR CREATIVE AI STUDIO</small><h1>बनाइए कुछ नया और शानदार!</h1><p>AI फोटो और वीडियो क्रिएशन का आपका अपना स्टूडियो।</p></section>
+<div class="grid"><div class="tile"><i>🖼️</i>AI Photo</div><div class="tile"><i>🎬</i>AI Video</div><div class="tile"><i>✨</i>Photo Editing</div><div class="tile"><i>📁</i>My Gallery</div></div>
+<section class="card"><b>अपनी फोटो चुनें</b><input type="file" accept="image/*" id="file"><img id="preview" style="display:none;width:100%;border-radius:12px"><p><small>यह इंस्टॉल होने योग्य शुरुआती ऐप स्क्रीन है। असली AI जनरेशन जोड़ना अगला चरण है।</small></p><button id="install" style="display:none">Install App</button></section>
+</main><script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+document.getElementById('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const im=document.getElementById('preview');im.src=URL.createObjectURL(f);im.style.display='block';});
+let deferredPrompt;const installBtn=document.getElementById('install');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.style.display='block';});
+installBtn.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt=null;installBtn.style.display='none';});
+</script></body></html>
